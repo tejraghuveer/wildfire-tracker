@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import GoogleMapReact from 'google-map-react'
+import { MapContainer, TileLayer } from 'react-leaflet'
+import 'leaflet/dist/leaflet.css'
+
 import LocationMarker from './LocationMarker'
 import LocationInfoBox from './LocationInfoBox'
 
@@ -22,13 +24,17 @@ const Map = ({
 
     return (
         <div className="map">
-            <GoogleMapReact
-                bootstrapURLKeys={{ key: process.env.REACT_APP_GOOGLE_MAPS_API_KEY }}
-                defaultCenter={ center }
-                defaultZoom={ zoom }
+            <MapContainer 
+                center={[center.lat, center.lng]} 
+                zoom={zoom} 
+                style={{ width: '100vw', height: '100vh' }}
             >
+                <TileLayer
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                />
                 {markers}
-            </GoogleMapReact>
+            </MapContainer>
             {locationInfo && <LocationInfoBox info={locationInfo} />}
         </div>
     )
